@@ -1,0 +1,1470 @@
+## 1. Arrays Unidimensionales
+
+### Ejercicio 01: Desplazamiento de elementos hacia la izquierda (4 elementos)
+Archivo: `01_Arrays_Unidimensionales/01_desplazamiento_izquierda_4_elementos.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Unidimensionales
+ * Ejercicio 01: Desplazamiento de elementos hacia la izquierda (4 elementos)
+ * Descripcion: Desplaza todos los elementos de un arreglo una posicion a la
+ *              izquierda y coloca el primer elemento al final.
+ */
+#include <iostream>
+using namespace std;
+
+int main() {
+    int A[4] = {1, 2, 3, 4};
+    int tempo = A[0];
+
+    for (int i = 0; i < 3; i++) {
+        A[i] = A[i + 1];
+    }
+    A[3] = tempo;
+
+    cout << "Array desplazado a la izquierda: ";
+    for (int i = 0; i < 4; i++) {
+        cout << A[i] << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
+```
+
+### Ejercicio 02: Desplazamiento de elementos hacia la izquierda (5 elementos)
+Archivo: `01_Arrays_Unidimensionales/02_desplazamiento_izquierda_5_elementos.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Unidimensionales
+ * Ejercicio 02: Desplazamiento de elementos hacia la izquierda (5 elementos)
+ * Descripcion: Guarda el primer elemento en una variable temporal, desplaza
+ *              cada elemento una posicion a la izquierda (i < n - 1) y
+ *              coloca el valor guardado en la ultima posicion.
+ */
+#include <iostream>
+using namespace std;
+
+int main() {
+    int numeros[5] = {10, 20, 30, 40, 50};
+    int n = 5;
+
+    // 1. Guardar el primer elemento
+    int temp = numeros[0];
+
+    // 2. Desplazar cada elemento una posicion a la izquierda
+    for (int i = 0; i < n - 1; i++) {
+        numeros[i] = numeros[i + 1];
+    }
+
+    // 3. Colocar al final
+    numeros[n - 1] = temp;
+
+    cout << "Resultado final: [";
+    for (int i = 0; i < n; i++) {
+        cout << numeros[i] << (i < n - 1 ? ", " : "");
+    }
+    cout << "]" << endl;
+
+    return 0;
+}
+```
+
+### Ejercicio 03: Busqueda Lineal o Secuencial
+Archivo: `01_Arrays_Unidimensionales/03_busqueda_lineal_secuencial.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Unidimensionales - Algoritmos de Busqueda
+ * Ejercicio 03: Busqueda Lineal o Secuencial
+ * Descripcion: Recorre el arreglo elemento por elemento desde el indice 0
+ *              hasta n - 1 buscando un valor objetivo. Devuelve el indice si
+ *              lo encuentra, o -1 si no existe. No requiere arreglo ordenado.
+ * Complejidad: Mejor caso O(1), peor caso O(n).
+ */
+#include <iostream>
+using namespace std;
+
+int busquedaLineal(const int arr[], int n, int objetivo) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == objetivo) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int main() {
+    int arr[] = {18, 72, 9, 45, 31, 60};
+    int n = 6;
+    int objetivo = 45;
+
+    int posicion = busquedaLineal(arr, n, objetivo);
+
+    if (posicion != -1) {
+        cout << "Elemento " << objetivo << " encontrado en el indice: " << posicion << endl;
+    } else {
+        cout << "Elemento " << objetivo << " no encontrado en el arreglo." << endl;
+    }
+
+    return 0;
+}
+```
+
+### Ejercicio 04: Suma total de elementos de un arreglo
+Archivo: `01_Arrays_Unidimensionales/04_suma_elementos_vector.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Unidimensionales
+ * Ejercicio 04: Suma total de elementos de un arreglo
+ * Descripcion: Lee el tamano N, guarda los N elementos en un vector y calcula
+ *              la suma total.
+ */
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Ingrese la cantidad de elementos (N): ";
+    if (!(cin >> n) || n < 0) {
+        return 0;
+    }
+
+    vector<long long> arr(n);
+    long long suma = 0;
+
+    cout << "Ingrese los " << n << " elementos:" << endl;
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+        suma += arr[i];
+    }
+
+    cout << "La suma total es: " << suma << "\n";
+    return 0;
+}
+```
+
+### Ejercicio 05: Minimo de un array
+Archivo: `01_Arrays_Unidimensionales/05_minimo_de_un_array.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Unidimensionales
+ * Ejercicio 05: Minimo de un array
+ * Descripcion: Lee una secuencia de enteros hasta fin de entrada (EOF), los
+ *              almacena en un vector y determina el valor minimo.
+ */
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> arr;
+    int num;
+
+    cout << "Ingrese enteros (finalice con Ctrl+Z / Ctrl+D):" << endl;
+    while (cin >> num) {
+        arr.push_back(num);
+    }
+
+    if (arr.empty()) {
+        cout << "None\n";
+        return 0;
+    }
+
+    int minimo = arr[0];
+    for (size_t i = 1; i < arr.size(); i++) {
+        if (arr[i] < minimo) {
+            minimo = arr[i];
+        }
+    }
+
+    cout << "El valor minimo es: " << minimo << "\n";
+    return 0;
+}
+```
+
+### Ejercicio 06: XOR acumulado de un arreglo
+Archivo: `01_Arrays_Unidimensionales/06_xor_acumulado.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Unidimensionales
+ * Ejercicio 06: XOR acumulado de un arreglo
+ * Descripcion: Dado un arreglo A de tamano N, genera un arreglo B donde cada
+ *              elemento es el XOR acumulado desde A[0] hasta A[i]:
+ *              B[i] = A[0] ^ A[1] ^ ... ^ A[i].
+ */
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Ingrese el tamano N del arreglo: ";
+    if (!(cin >> n) || n <= 0) {
+        return 0;
+    }
+
+    vector<long long> A(n), B(n);
+    cout << "Ingrese los " << n << " elementos de A:" << endl;
+    for (int i = 0; i < n; i++) {
+        cin >> A[i];
+    }
+
+    B[0] = A[0];
+    for (int i = 1; i < n; i++) {
+        B[i] = B[i - 1] ^ A[i];
+    }
+
+    cout << "Arreglo B (XOR acumulado): ";
+    for (int i = 0; i < n; i++) {
+        cout << B[i] << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
+```
+
+### Ejercicio 07: Serie tipo Fibonacci usando arreglo como pila (stack)
+Archivo: `01_Arrays_Unidimensionales/07_serie_fibonacci_pila.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Unidimensionales
+ * Ejercicio 07: Serie tipo Fibonacci usando arreglo como pila (stack)
+ * Descripcion: Dado un entero N, calcula el termino base X0 = N*(N+1)/2 y
+ *              X1 = N + X0 + (N-1)/2 usando un arreglo tipo pila, y luego
+ *              genera k terminos adicionales sumando los dos anteriores.
+ * Nota: Se corrigieron errores tipograficos del apunte original y se completo
+ *       la impresion de los terminos generados.
+ */
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N;
+    cout << "Ingrese el valor de N: ";
+    if (!(cin >> N)) {
+        return 0;
+    }
+
+    long long stack_arr[10000];
+    int tope = -1;
+
+    long long x0 = static_cast<long long>(N) * (N + 1) / 2;
+    stack_arr[++tope] = x0;
+
+    long long x1 = N + stack_arr[tope] + (N - 1) / 2;
+    stack_arr[++tope] = x1;
+
+    int terminos = 6;
+    for (int k = 2; k < terminos; k++) {
+        long long xk = stack_arr[tope] + stack_arr[tope - 1];
+        stack_arr[++tope] = xk;
+    }
+
+    cout << "Terminos generados en la pila: ";
+    for (int i = 0; i <= tope; i++) {
+        cout << stack_arr[i] << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
+```
+
+---
+
+## 2. Arrays Bidimensionales (Matrices)
+
+### Ejercicio 01: Declaracion, acceso, modificacion y recorrido de una matriz
+Archivo: `02_Arrays_Bidimensionales_Matrices/01_introduccion_matriz_lectura_impresion.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Bidimensionales (Matrices)
+ * Ejercicio 01: Declaracion, acceso, modificacion y recorrido de una matriz
+ * Descripcion: Muestra como declarar e inicializar matrices en C++, acceder a
+ *              elementos por [fila][columna], modificar un valor y recorrer
+ *              toda la matriz con dos bucles for anidados.
+ */
+#include <iostream>
+using namespace std;
+
+int main() {
+    // Ejemplo 1: Matriz de 3 filas y 4 columnas
+    int matrizA[3][4] = {
+        {10, 20, 30, 40}, // fila 0
+        {50, 60, 70, 80}, // fila 1
+        {90, 10,  4, 12}  // fila 2
+    };
+
+    cout << "Acceso por indices en matriz 3x4:" << endl;
+    cout << "matrizA[0][0] = " << matrizA[0][0] << endl;
+    cout << "matrizA[1][2] = " << matrizA[1][2] << endl;
+    cout << "matrizA[2][3] = " << matrizA[2][3] << endl;
+
+    // Modificar un valor
+    matrizA[0][1] = 99;
+    cout << "Despues de modificar, matrizA[0][1] = " << matrizA[0][1] << endl << endl;
+
+    // Ejemplo 2: Recorrido completo de matriz 2x3
+    int matriz[2][3] = {
+        {1, 2, 3},
+        {4, 5, 6}
+    };
+
+    cout << "Recorrido completo de matriz 2x3:" << endl;
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            cout << matriz[i][j] << " ";
+        }
+        cout << endl; // Salto de linea al terminar cada fila
+    }
+
+    return 0;
+}
+```
+
+### Ejercicio 02: Lectura por teclado e impresion de una matriz 3x3
+Archivo: `02_Arrays_Bidimensionales_Matrices/02_lectura_matriz_3x3_por_teclado.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Bidimensionales (Matrices)
+ * Ejercicio 02: Lectura por teclado e impresion de una matriz 3x3
+ * Descripcion: Solicita al usuario los 9 elementos de una matriz de 3x3
+ *              mediante ciclos for anidados y luego la muestra en pantalla.
+ */
+#include <iostream>
+using namespace std;
+
+int main() {
+    int A[3][3];
+
+    cout << "Ingrese los elementos de la matriz 3x3:" << endl;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            cout << "A[" << i << "][" << j << "]: ";
+            cin >> A[i][j];
+        }
+    }
+
+    cout << "\nMatriz ingresada:" << endl;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            cout << A[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+```
+
+### Ejercicio 03: Suma total de los elementos de una matriz 3x3
+Archivo: `02_Arrays_Bidimensionales_Matrices/03_suma_total_matriz_3x3.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Bidimensionales (Matrices)
+ * Ejercicio 03: Suma total de los elementos de una matriz 3x3
+ * Descripcion: Imprime una matriz 3x3 predefinida, acumula la suma de todos
+ *              sus elementos y muestra el resultado total (45).
+ */
+#include <iostream>
+using namespace std;
+
+int main() {
+    int matriz[3][3] = {
+        {1, 2, 3},
+        {4, 5, 6},
+        {7, 8, 9}
+    };
+
+    int suma = 0;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            cout << matriz[i][j] << " ";
+            suma += matriz[i][j];
+        }
+        cout << endl;
+    }
+
+    cout << "La suma total es: " << suma << endl;
+    return 0;
+}
+```
+
+### Ejercicio 04: Suma de cada fila de una matriz 3x3
+Archivo: `02_Arrays_Bidimensionales_Matrices/04_suma_por_filas_matriz.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Bidimensionales (Matrices)
+ * Ejercicio 04: Suma de cada fila de una matriz 3x3
+ * Descripcion: Recorre una matriz 3x3 por filas, reinicia el acumulador
+ *              sumaFila en cada fila e imprime el resultado de cada una.
+ */
+#include <iostream>
+using namespace std;
+
+int main() {
+    int matriz[3][3] = {
+        {1, 2, 3},
+        {4, 5, 6},
+        {7, 8, 9}
+    };
+
+    int sumaFila;
+    for (int i = 0; i < 3; i++) {
+        sumaFila = 0;
+        for (int j = 0; j < 3; j++) {
+            cout << matriz[i][j] << " ";
+            sumaFila += matriz[i][j];
+        }
+        cout << "| Suma de fila " << i << ": " << sumaFila << endl;
+    }
+
+    return 0;
+}
+```
+
+### Ejercicio 05: Suma de dos matrices 3x3 (C = A + B)
+Archivo: `02_Arrays_Bidimensionales_Matrices/05_suma_de_matrices_3x3.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Bidimensionales (Matrices)
+ * Ejercicio 05: Suma de dos matrices 3x3 (C = A + B)
+ * Descripcion: Suma elemento a elemento dos matrices A y B del mismo tamano
+ *              usando la formula C[i][j] = A[i][j] + B[i][j] y muestra C.
+ */
+#include <iostream>
+using namespace std;
+
+int main() {
+    int A[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    int B[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    int C[3][3];
+
+    cout << "Matriz resultante C = A + B:" << endl;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            C[i][j] = A[i][j] + B[i][j];
+            cout << C[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+```
+
+### Ejercicio 06: Multiplicacion de matrices 2x2 (C = A * B)
+Archivo: `02_Arrays_Bidimensionales_Matrices/06_multiplicacion_de_matrices_2x2.cpp`
+
+```cpp
+/*
+ * Tema: Arrays Bidimensionales (Matrices)
+ * Ejercicio 06: Multiplicacion de matrices 2x2 (C = A * B)
+ * Descripcion: Multiplica dos matrices cuadradas 2x2 usando tres bucles for
+ *              anidados (i, j, k) y acumulando con C[i][j] += A[i][k] * B[k][j].
+ *              Resultado esperado: {{19, 22}, {43, 50}}.
+ */
+#include <iostream>
+using namespace std;
+
+int main() {
+    int A[2][2] = {{1, 2}, {3, 4}};
+    int B[2][2] = {{5, 6}, {7, 8}};
+    int C[2][2] = {{0, 0}, {0, 0}}; // Inicializada en 0
+
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 2; j++) {
+            for (int k = 0; k < 2; k++) {
+                C[i][j] += A[i][k] * B[k][j];
+            }
+        }
+    }
+
+    cout << "Matriz resultante C = A * B:" << endl;
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 2; j++) {
+            cout << C[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+```
+
+---
+
+## 3. Funciones en C++
+
+### Ejercicio 01: Funcion void para visualizar un texto
+Archivo: `03_Funciones/01_funcion_void_saludo_texto.cpp`
+
+```cpp
+/*
+ * Tema: Funciones en C++
+ * Ejercicio 01: Funcion void para visualizar un texto
+ * Descripcion: Declara y llama a una funcion sin retorno (void) que imprime
+ *              un saludo en pantalla.
+ */
+#include <iostream>
+using namespace std;
+
+void texto() {
+    cout << "Hola!" << endl;
+}
+
+int main() {
+    texto();
+    return 0;
+}
+```
+
+### Ejercicio 02: Funcion void con parametros numericos
+Archivo: `03_Funciones/02_funcion_void_visualizar_numeros.cpp`
+
+```cpp
+/*
+ * Tema: Funciones en C++
+ * Ejercicio 02: Funcion void con parametros numericos
+ * Descripcion: Recibe un entero y un decimal como argumentos y los muestra en
+ *              pantalla.
+ */
+#include <iostream>
+using namespace std;
+
+void visualizaNum(int n1, float n2) {
+    cout << "El numero entero es: " << n1 << endl;
+    cout << "El numero decimal es: " << n2 << endl;
+}
+
+int main() {
+    int num1 = 5;
+    float num2 = 5.5f;
+
+    visualizaNum(num1, num2);
+    return 0;
+}
+```
+
+### Ejercicio 03: Funcion void con prototipo (presentar nombre y edad)
+Archivo: `03_Funciones/03_funcion_void_presentar_persona.cpp`
+
+```cpp
+/*
+ * Tema: Funciones en C++
+ * Ejercicio 03: Funcion void con prototipo (presentar nombre y edad)
+ * Descripcion: Crea una funcion con prototipo arriba de main() que recibe
+ *              nombre y edad y muestra un mensaje de bienvenida.
+ */
+#include <iostream>
+#include <string>
+using namespace std;
+
+// 1. Prototipo (antes de main)
+void presentar(string nombre, int edad);
+
+int main() {
+    // 2. Llamada enviando datos reales
+    presentar("Lister", 20);
+    return 0;
+}
+
+// 3. Definicion de la funcion
+void presentar(string nombre, int edad) {
+    cout << "Hola " << nombre << ", tienes " << edad << " anos." << endl;
+}
+```
+
+### Ejercicio 04: Menu y saludos segun el momento del dia
+Archivo: `03_Funciones/04_menu_saludos_con_funciones.cpp`
+
+```cpp
+/*
+ * Tema: Funciones en C++
+ * Ejercicio 04: Menu y saludos segun el momento del dia
+ * Descripcion: Usa una funcion menu() para mostrar las opciones y otra funcion
+ *              bienvenido() para leer la opcion y mostrar el saludo adecuado.
+ */
+#include <iostream>
+using namespace std;
+
+void menu() {
+    cout << "Que momento del dia es?\n";
+    cout << "1. Manana\n";
+    cout << "2. Tarde\n";
+    cout << "3. Noche\n";
+}
+
+void bienvenido() {
+    int op;
+    cout << "Elija una opcion: ";
+    cin >> op;
+
+    if (op == 1) {
+        cout << "Buenos dias!\n";
+    } else if (op == 2) {
+        cout << "Buenas tardes!\n";
+    } else if (op == 3) {
+        cout << "Buenas noches!\n";
+    } else {
+        cout << "Entrada invalida!\n";
+    }
+}
+
+int main() {
+    menu();
+    bienvenido();
+    return 0;
+}
+```
+
+### Ejercicio 05: Funcion con retorno para hallar el numero mayor
+Archivo: `03_Funciones/05_funcion_con_retorno_mayor.cpp`
+
+```cpp
+/*
+ * Tema: Funciones en C++
+ * Ejercicio 05: Funcion con retorno para hallar el numero mayor
+ * Descripcion: Recibe dos enteros y devuelve el mayor de ambos mediante return.
+ * Nota: Se nombra obtenerMayor para evitar ambiguedad con std::max.
+ */
+#include <iostream>
+using namespace std;
+
+int obtenerMayor(int x, int y) {
+    if (x > y) {
+        return x;
+    } else {
+        return y;
+    }
+}
+
+int main() {
+    int a = 10, b = 20;
+    int m = obtenerMayor(a, b);
+    cout << "El numero mayor es: " << m << endl;
+    return 0;
+}
+```
+
+### Ejercicio 06: Suma de serie de potencias (1^5 + 2^4 + 3^3 + 4^2 + 5^1)
+Archivo: `03_Funciones/06_funcion_sumar_serie_potencias.cpp`
+
+```cpp
+/*
+ * Tema: Funciones en C++
+ * Ejercicio 06: Suma de serie de potencias (1^5 + 2^4 + 3^3 + 4^2 + 5^1)
+ * Descripcion: Calcula la suma S = 1^5 + 2^4 + 3^3 + 4^2 + 5^1 = 65 usando
+ *              bucles anidados dentro de la funcion sumarSerie().
+ */
+#include <iostream>
+using namespace std;
+
+void sumarSerie() {
+    int S = 0, potencia, resultado;
+
+    for (int i = 1; i <= 5; i++) {
+        potencia = 6 - i;
+        resultado = 1;
+
+        for (int j = 1; j <= potencia; j++) {
+            resultado = resultado * i;
+        }
+
+        S = S + resultado;
+    }
+
+    cout << "La suma es: " << S << endl;
+}
+
+int main() {
+    sumarSerie();
+    return 0;
+}
+```
+
+### Ejercicio 07: Estructura completa en 3 bloques (Operaciones Aritmeticas)
+Archivo: `03_Funciones/07_calculadora_3_bloques_funciones.cpp`
+
+```cpp
+/*
+ * Tema: Funciones en C++
+ * Ejercicio 07: Estructura completa en 3 bloques (Operaciones Aritmeticas)
+ * Descripcion: Lee dos numeros enteros (num1 y num2) y realiza las cuatro
+ *              operaciones basicas mezclando funciones con retorno (int) y sin
+ *              retorno (void), validando que num2 no sea 0 en la division.
+ */
+#include <iostream>
+using namespace std;
+
+// 1. Declaracion de prototipos
+int suma(int num1, int num2);
+void resta(int num1, int num2);
+int multiplicacion(int num1, int num2);
+void division(int num1, int num2);
+
+// 2. Llamada en main()
+int main() {
+    int num1, num2;
+    cout << "Ingrese num1: ";
+    cin >> num1;
+    cout << "Ingrese num2: ";
+    cin >> num2;
+
+    cout << "Suma: " << suma(num1, num2) << endl;
+    resta(num1, num2);
+    cout << "Multiplicacion: " << multiplicacion(num1, num2) << endl;
+    division(num1, num2);
+
+    return 0;
+}
+
+// 3. Definicion de funciones
+int suma(int num1, int num2) {
+    return num1 + num2;
+}
+
+void resta(int num1, int num2) {
+    cout << "Resta: " << (num1 - num2) << endl;
+}
+
+int multiplicacion(int num1, int num2) {
+    return num1 * num2;
+}
+
+void division(int num1, int num2) {
+    if (num2 == 0) {
+        cout << "Division: Error, no se puede dividir entre 0." << endl;
+    } else {
+        cout << "Division: " << (static_cast<float>(num1) / num2) << endl;
+    }
+}
+```
+
+---
+
+## 4. Recursividad
+
+### Ejercicio 01: Suma recursiva de los primeros n numeros naturales
+Archivo: `04_Recursividad/01_suma_recursiva.cpp`
+
+```cpp
+/*
+ * Tema: Recursividad en C++
+ * Ejercicio 01: Suma recursiva de los primeros n numeros naturales
+ * Descripcion: Calcula sumar(n) = n + sumar(n - 1) con caso base n == 1 -> 1.
+ *              Traza para n = 4:
+ *              sumar(4) = 4 + sumar(3) = 4 + 6 = 10
+ *              sumar(3) = 3 + sumar(2) = 3 + 3 = 6
+ *              sumar(2) = 2 + sumar(1) = 2 + 1 = 3
+ *              sumar(1) = 1
+ */
+#include <iostream>
+using namespace std;
+
+int sumar(int n) {
+    if (n <= 1) {
+        return 1;
+    } else {
+        return n + sumar(n - 1);
+    }
+}
+
+int main() {
+    cout << "sumar(4) = " << sumar(4) << endl;
+    return 0;
+}
+```
+
+---
+
+## 5. Punteros (Material Complementario)
+
+### Ejercicio 01: Declaracion, operador de direccion (&) y desreferencia (*)
+Archivo: `05_Punteros/01_punteros_basico_direccion_y_desreferencia.cpp`
+
+```cpp
+/*
+ * Tema: Punteros en C++
+ * Ejercicio 01: Declaracion, operador de direccion (&) y desreferencia (*)
+ * Descripcion: Muestra como obtener la direccion de memoria de una variable,
+ *              almacenarla en un puntero y modificar el valor original mediante
+ *              el puntero.
+ * Nota: Material complementario de referencia (no habia imagenes de punteros
+ *       en los apuntes subidos).
+ */
+#include <iostream>
+using namespace std;
+
+int main() {
+    int numero = 10;
+    int* ptr = &numero;
+
+    cout << "Valor de numero: " << numero << endl;
+    cout << "Direccion de memoria (&numero): " << &numero << endl;
+    cout << "Direccion guardada en ptr: " << ptr << endl;
+    cout << "Valor al que apunta (*ptr): " << *ptr << endl;
+
+    *ptr = 25;
+    cout << "Nuevo valor de numero tras *ptr = 25: " << numero << endl;
+
+    return 0;
+}
+```
+
+### Ejercicio 02: Paso de parametros por puntero (intercambio / swap)
+Archivo: `05_Punteros/02_punteros_paso_por_referencia_funciones.cpp`
+
+```cpp
+/*
+ * Tema: Punteros en C++
+ * Ejercicio 02: Paso de parametros por puntero (intercambio / swap)
+ * Descripcion: Usa punteros para modificar dos variables originales desde
+ *              una funcion sin retorno.
+ */
+#include <iostream>
+using namespace std;
+
+void intercambiar(int* a, int* b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main() {
+    int x = 5, y = 12;
+
+    cout << "Antes del intercambio: x = " << x << ", y = " << y << endl;
+    intercambiar(&x, &y);
+    cout << "Despues del intercambio: x = " << x << ", y = " << y << endl;
+
+    return 0;
+}
+```
+
+### Ejercicio 03: Punteros y Arreglos
+Archivo: `05_Punteros/03_punteros_y_arrays.cpp`
+
+```cpp
+/*
+ * Tema: Punteros en C++
+ * Ejercicio 03: Punteros y Arreglos
+ * Descripcion: Recorre un arreglo unidimensional usando un puntero y
+ *              aritmetica de punteros (*(ptr + i)).
+ */
+#include <iostream>
+using namespace std;
+
+int main() {
+    int numeros[5] = {10, 20, 30, 40, 50};
+    int* ptr = numeros; // Equivale a &numeros[0]
+
+    cout << "Elementos del arreglo usando puntero:" << endl;
+    for (int i = 0; i < 5; i++) {
+        cout << "Elemento [" << i << "] = " << *(ptr + i)
+             << " (direccion: " << (ptr + i) << ")" << endl;
+    }
+
+    return 0;
+}
+```
+
+### Ejercicio 04: Punteros y Estructuras (operador ->)
+Archivo: `05_Punteros/04_punteros_y_estructuras.cpp`
+
+```cpp
+/*
+ * Tema: Punteros en C++
+ * Ejercicio 04: Punteros y Estructuras (operador ->)
+ * Descripcion: Declara una estructura Postulante y accede a sus campos
+ *              a traves de un puntero usando el operador flecha (->).
+ */
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Postulante {
+    string nombres;
+    string escuela;
+    int edad;
+};
+
+int main() {
+    Postulante dato = {"Lister", "Inteligencia Artificial", 18};
+    Postulante* ptr = &dato;
+
+    cout << "Nombres: " << ptr->nombres << endl;
+    cout << "Escuela: " << ptr->escuela << endl;
+    cout << "Edad: " << ptr->edad << endl;
+
+    return 0;
+}
+```
+
+---
+
+## 6. Estructuras (struct)
+
+### Ejemplo Basico 01: Estructura Libro
+Archivo: `06_Estructuras/01_ejemplo_basico_libro.cpp`
+
+```cpp
+/*
+ * Tema: Estructuras (struct) en C++
+ * Ejemplo Basico 01: Estructura Libro
+ * Descripcion: Define una estructura Libro con titulo, autor, ano de
+ *              publicacion y precio, asigna valores y los muestra en pantalla.
+ */
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Libro {
+    string titulo;
+    string autor;
+    int anoPublicacion;
+    float precio;
+};
+
+int main() {
+    Libro libro1;
+    libro1.titulo = "Cien anos de soledad";
+    libro1.autor = "Gabriel Garcia Marquez";
+    libro1.anoPublicacion = 1967;
+    libro1.precio = 25.50f;
+
+    cout << "--- Datos del Libro 1 ---" << endl;
+    cout << "Titulo: " << libro1.titulo << endl;
+    cout << "Autor: " << libro1.autor << endl;
+    cout << "Ano de Publicacion: " << libro1.anoPublicacion << endl;
+    cout << "Precio: $" << libro1.precio << endl;
+    cout << endl;
+
+    return 0;
+}
+```
+
+### Ejemplo Basico 02: Estructura estudiante
+Archivo: `06_Estructuras/02_ejemplo_basico_estudiante.cpp`
+
+```cpp
+/*
+ * Tema: Estructuras (struct) en C++
+ * Ejemplo Basico 02: Estructura estudiante
+ * Descripcion: Define una estructura estudiante con nombre, genero, edad,
+ *              curso y nota, asigna valores y los imprime.
+ */
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct estudiante {
+    string nombre;
+    char genero;
+    int edad;
+    string curso;
+    float nota;
+};
+
+int main() {
+    estudiante grupoa;
+    grupoa.nombre = "Carlos";
+    grupoa.genero = 'M';
+    grupoa.edad = 17;
+    grupoa.curso = "Pensamiento computacional";
+    grupoa.nota = 4.5f;
+
+    cout << "El nombre es: " << grupoa.nombre << endl;
+    cout << "El genero es: " << grupoa.genero << endl;
+    cout << "La edad es: " << grupoa.edad << endl;
+    cout << "El curso es: " << grupoa.curso << endl;
+    cout << "La nota es: " << grupoa.nota << endl;
+
+    return 0;
+}
+```
+
+### Ejercicio 03: Estructura postulante (asignacion directa)
+Archivo: `06_Estructuras/03_postulante_asignacion_directa.cpp`
+
+```cpp
+/*
+ * Tema: Estructuras (struct) en C++
+ * Ejercicio 03: Estructura postulante (asignacion directa)
+ * Descripcion: Define struct postulante con nombres, escuela, dni y edad,
+ *              asigna valores directamente en main() y los muestra.
+ */
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct postulante {
+    string nombres;
+    string escuela;
+    string dni;
+    int edad;
+};
+
+int main() {
+    postulante datos;
+
+    datos.nombres = "Lister";
+    datos.escuela = "Inteligencia Artificial";
+    datos.dni = "02441644";
+    datos.edad = 18;
+
+    cout << datos.nombres << endl;
+    cout << datos.escuela << endl;
+    cout << datos.dni << endl;
+    cout << datos.edad << endl;
+
+    return 0;
+}
+```
+
+### Ejercicio 04: Estructura Postulante (lectura por teclado)
+Archivo: `06_Estructuras/04_postulante_entrada_teclado.cpp`
+
+```cpp
+/*
+ * Tema: Estructuras (struct) en C++
+ * Ejercicio 04: Estructura Postulante (lectura por teclado)
+ * Descripcion: Lee por teclado los datos de un postulante (nombres, escuela,
+ *              edad y DNI) y luego los muestra en pantalla.
+ */
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Postulante {
+    string nombres;
+    string escuela;
+    int edad;
+    string dni;
+};
+
+int main() {
+    Postulante dato;
+
+    cout << "Ingrese nombres: ";
+    getline(cin >> ws, dato.nombres);
+    cout << "Ingrese escuela: ";
+    getline(cin >> ws, dato.escuela);
+    cout << "Ingrese edad: ";
+    cin >> dato.edad;
+    cout << "Ingrese DNI: ";
+    cin >> dato.dni;
+
+    cout << "\n--- Datos del Postulante ---" << endl;
+    cout << dato.nombres << endl;
+    cout << dato.escuela << endl;
+    cout << dato.edad << endl;
+    cout << dato.dni << endl;
+
+    return 0;
+}
+```
+
+### Ejercicio 05: Arreglo de estructuras (Postulantes)
+Archivo: `06_Estructuras/05_arreglo_postulantes.cpp`
+
+```cpp
+/*
+ * Tema: Estructuras (struct) en C++
+ * Ejercicio 05: Arreglo de estructuras (Postulantes)
+ * Descripcion: Declara un arreglo de estructuras postulante datos[2] para
+ *              almacenar varios registros, leerlos con un ciclo for y luego
+ *              mostrarlos en pantalla (ejemplo UNA Puno - Ing. Coyla).
+ */
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct postulante {
+    string nombres;
+    string escuela;
+    string dni;
+    int edad;
+};
+
+int main() {
+    const int N = 2; // Puede ampliarse a 5 segun requerimiento
+    postulante datos[N];
+
+    for (int i = 0; i < N; i++) {
+        cout << "Postulante #" << (i + 1) << endl;
+        cout << "Nombres: ";
+        getline(cin >> ws, datos[i].nombres);
+        cout << "Escuela: ";
+        getline(cin >> ws, datos[i].escuela);
+        cout << "DNI: ";
+        cin >> datos[i].dni;
+        cout << "Edad: ";
+        cin >> datos[i].edad;
+        cout << endl;
+    }
+
+    cout << "=== Datos Mostrados ===" << endl;
+    for (int i = 0; i < N; i++) {
+        cout << datos[i].nombres << endl;
+        cout << datos[i].escuela << endl;
+        cout << datos[i].dni << endl;
+        cout << datos[i].edad << endl;
+    }
+
+    return 0;
+}
+```
+
+### Ejercicio 06: Registro de datos de estudiantes
+Archivo: `06_Estructuras/06_registro_estudiantes.cpp`
+
+```cpp
+/*
+ * Tema: Estructuras (struct) en C++
+ * Ejercicio 06: Registro de datos de estudiantes
+ * Descripcion: Almacena datos de 5 estudiantes (nombres, apellido paterno,
+ *              apellido materno, codigo, ciclo, curso y calificacion) y luego
+ *              los muestra en pantalla.
+ */
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Estudiante {
+    string nombres;
+    string apellidoPaterno;
+    string apellidoMaterno;
+    int codigo;
+    string ciclo;
+    string curso;
+    float calificacion;
+};
+
+int main() {
+    const int MAX_ESTUDIANTES = 5;
+    Estudiante estudiantes[MAX_ESTUDIANTES];
+
+    // Capturar datos de los estudiantes
+    for (int i = 0; i < MAX_ESTUDIANTES; i++) {
+        cout << "Estudiante #" << (i + 1) << endl;
+        cout << "Nombres: ";
+        getline(cin >> ws, estudiantes[i].nombres);
+        cout << "Apellido Paterno: ";
+        getline(cin >> ws, estudiantes[i].apellidoPaterno);
+        cout << "Apellido Materno: ";
+        getline(cin >> ws, estudiantes[i].apellidoMaterno);
+        cout << "Codigo: ";
+        cin >> estudiantes[i].codigo;
+        cout << "Ciclo: ";
+        cin >> estudiantes[i].ciclo;
+        cout << "Curso: ";
+        getline(cin >> ws, estudiantes[i].curso);
+        cout << "Calificacion: ";
+        cin >> estudiantes[i].calificacion;
+        cout << endl;
+    }
+
+    // Mostrar los datos de los estudiantes
+    cout << "Datos de los estudiantes:" << endl;
+    for (int i = 0; i < MAX_ESTUDIANTES; i++) {
+        cout << "Estudiante #" << (i + 1) << endl;
+        cout << "Nombres: " << estudiantes[i].nombres << endl;
+        cout << "Apellido Paterno: " << estudiantes[i].apellidoPaterno << endl;
+        cout << "Apellido Materno: " << estudiantes[i].apellidoMaterno << endl;
+        cout << "Codigo: " << estudiantes[i].codigo << endl;
+        cout << "Ciclo: " << estudiantes[i].ciclo << endl;
+        cout << "Curso: " << estudiantes[i].curso << endl;
+        cout << "Calificacion: " << estudiantes[i].calificacion << endl;
+        cout << endl;
+    }
+
+    return 0;
+}
+```
+
+### Ejercicio 07: Estudiantes con la calificacion mas alta
+Archivo: `06_Estructuras/07_estudiantes_mayor_calificacion.cpp`
+
+```cpp
+/*
+ * Tema: Estructuras (struct) en C++
+ * Ejercicio 07: Estudiantes con la calificacion mas alta
+ * Descripcion: Almacena datos de 5 estudiantes y visualiza los nombres y
+ *              codigos de quienes obtuvieron la calificacion mas alta.
+ */
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Estudiante {
+    string nombres;
+    string apellidoPaterno;
+    string apellidoMaterno;
+    int codigo;
+    string ciclo;
+    string curso;
+    float calificacion;
+};
+
+int main() {
+    const int MAX_ESTUDIANTES = 5;
+    Estudiante estudiantes[MAX_ESTUDIANTES];
+
+    // Capturar datos de los estudiantes
+    for (int i = 0; i < MAX_ESTUDIANTES; i++) {
+        cout << "Estudiante #" << (i + 1) << endl;
+        cout << "Nombres: ";
+        getline(cin >> ws, estudiantes[i].nombres);
+        cout << "Apellido Paterno: ";
+        getline(cin >> ws, estudiantes[i].apellidoPaterno);
+        cout << "Apellido Materno: ";
+        getline(cin >> ws, estudiantes[i].apellidoMaterno);
+        cout << "Codigo: ";
+        cin >> estudiantes[i].codigo;
+        cout << "Ciclo: ";
+        cin >> estudiantes[i].ciclo;
+        cout << "Curso: ";
+        getline(cin >> ws, estudiantes[i].curso);
+        cout << "Calificacion: ";
+        cin >> estudiantes[i].calificacion;
+        cout << endl;
+    }
+
+    // Identificar la calificacion mas alta
+    float calificacionMaxima = estudiantes[0].calificacion;
+    for (int i = 1; i < MAX_ESTUDIANTES; i++) {
+        if (estudiantes[i].calificacion > calificacionMaxima) {
+            calificacionMaxima = estudiantes[i].calificacion;
+        }
+    }
+
+    // Mostrar los estudiantes con la calificacion mas alta
+    cout << "Estudiantes con la calificacion mas alta (" << calificacionMaxima << "):" << endl;
+    for (int i = 0; i < MAX_ESTUDIANTES; i++) {
+        if (estudiantes[i].calificacion == calificacionMaxima) {
+            cout << "Nombres: " << estudiantes[i].nombres << endl;
+            cout << "Codigo: " << estudiantes[i].codigo << endl;
+            cout << endl;
+        }
+    }
+
+    return 0;
+}
+```
+
+### Ejercicio 08: Estudiantes de un determinado curso
+Archivo: `06_Estructuras/08_estudiantes_por_curso.cpp`
+
+```cpp
+/*
+ * Tema: Estructuras (struct) en C++
+ * Ejercicio 08: Estudiantes de un determinado curso
+ * Descripcion: Almacena datos de 5 estudiantes, solicita el nombre de un
+ *              curso y visualiza los estudiantes y calificaciones de ese curso.
+ */
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Estudiante {
+    string nombres;
+    string apellidoPaterno;
+    string apellidoMaterno;
+    int codigo;
+    string ciclo;
+    string curso;
+    float calificacion;
+};
+
+int main() {
+    const int MAX_ESTUDIANTES = 5;
+    Estudiante estudiantes[MAX_ESTUDIANTES];
+
+    // Capturar datos de los estudiantes
+    for (int i = 0; i < MAX_ESTUDIANTES; i++) {
+        cout << "Estudiante #" << (i + 1) << endl;
+        cout << "Nombres: ";
+        getline(cin >> ws, estudiantes[i].nombres);
+        cout << "Apellido Paterno: ";
+        getline(cin >> ws, estudiantes[i].apellidoPaterno);
+        cout << "Apellido Materno: ";
+        getline(cin >> ws, estudiantes[i].apellidoMaterno);
+        cout << "Codigo: ";
+        cin >> estudiantes[i].codigo;
+        cout << "Ciclo: ";
+        cin >> estudiantes[i].ciclo;
+        cout << "Curso: ";
+        getline(cin >> ws, estudiantes[i].curso);
+        cout << "Calificacion: ";
+        cin >> estudiantes[i].calificacion;
+        cout << endl;
+    }
+
+    // Solicitar el curso para mostrar las calificaciones
+    string curso;
+    cout << "Ingrese el nombre del curso: ";
+    getline(cin >> ws, curso);
+
+    cout << "Calificaciones para el curso " << curso << ":" << endl;
+    for (int i = 0; i < MAX_ESTUDIANTES; i++) {
+        if (estudiantes[i].curso == curso) {
+            cout << "Nombres: " << estudiantes[i].nombres << endl;
+            cout << "Calificacion: " << estudiantes[i].calificacion << endl;
+            cout << endl;
+        }
+    }
+
+    return 0;
+}
+```
+
+### Ejercicio 09: Registro de datos COVID-19 por departamento
+Archivo: `06_Estructuras/09_registro_covid_departamentos.cpp`
+
+```cpp
+/*
+ * Tema: Estructuras (struct) en C++
+ * Ejercicio 09: Registro de datos COVID-19 por departamento
+ * Descripcion: Almacena y muestra datos de COVID-19 de 5 departamentos
+ *              (codigo de departamento, casos positivos, hospitalizados,
+ *              camas UCI y defunciones).
+ */
+#include <iostream>
+using namespace std;
+
+struct DatosCovid {
+    int codigoDepartamento;
+    int casosPositivos;
+    int hospitalizados;
+    int camasUCI;
+    int defunciones;
+};
+
+int main() {
+    const int NUM_DEPARTAMENTOS = 5;
+    DatosCovid datosPorDepartamento[NUM_DEPARTAMENTOS];
+
+    // Capturar datos de COVID-19 por departamento
+    for (int i = 0; i < NUM_DEPARTAMENTOS; i++) {
+        cout << "Departamento #" << (i + 1) << endl;
+        cout << "Codigo de departamento: ";
+        cin >> datosPorDepartamento[i].codigoDepartamento;
+        cout << "Cantidad de casos positivos: ";
+        cin >> datosPorDepartamento[i].casosPositivos;
+        cout << "Cantidad de hospitalizados: ";
+        cin >> datosPorDepartamento[i].hospitalizados;
+        cout << "Disponibilidad de camas UCI: ";
+        cin >> datosPorDepartamento[i].camasUCI;
+        cout << "Cantidad de defunciones: ";
+        cin >> datosPorDepartamento[i].defunciones;
+        cout << endl;
+    }
+
+    // Mostrar los datos de COVID-19 por departamento
+    cout << "Datos de COVID-19 por departamento:" << endl;
+    for (int i = 0; i < NUM_DEPARTAMENTOS; i++) {
+        cout << "Departamento #" << (i + 1) << endl;
+        cout << "Codigo de departamento: " << datosPorDepartamento[i].codigoDepartamento << endl;
+        cout << "Cantidad de casos positivos: " << datosPorDepartamento[i].casosPositivos << endl;
+        cout << "Cantidad de hospitalizados: " << datosPorDepartamento[i].hospitalizados << endl;
+        cout << "Disponibilidad de camas UCI: " << datosPorDepartamento[i].camasUCI << endl;
+        cout << "Cantidad de defunciones: " << datosPorDepartamento[i].defunciones << endl;
+        cout << endl;
+    }
+
+    return 0;
+}
+```
+
+### Ejercicio 10: Departamentos con mayor cantidad de defunciones por COVID-19
+Archivo: `06_Estructuras/10_covid_mayor_defunciones.cpp`
+
+```cpp
+/*
+ * Tema: Estructuras (struct) en C++
+ * Ejercicio 10: Departamentos con mayor cantidad de defunciones por COVID-19
+ * Descripcion: Almacena datos de COVID-19 de 5 departamentos, los muestra y
+ *              utiliza una funcion para determinar y visualizar los
+ *              departamentos con mayor cantidad de defunciones.
+ */
+#include <iostream>
+using namespace std;
+
+struct DatosCovid {
+    int codigoDepartamento;
+    int casosPositivos;
+    int hospitalizados;
+    int camasUCI;
+    int defunciones;
+};
+
+void mostrarDepartamentosConMayorDefunciones(const DatosCovid departamentos[], int numDepartamentos) {
+    int maxDefunciones = departamentos[0].defunciones;
+
+    for (int i = 1; i < numDepartamentos; i++) {
+        if (departamentos[i].defunciones > maxDefunciones) {
+            maxDefunciones = departamentos[i].defunciones;
+        }
+    }
+
+    cout << "Departamentos con mayor cantidad de defunciones:" << endl;
+    for (int i = 0; i < numDepartamentos; i++) {
+        if (departamentos[i].defunciones == maxDefunciones) {
+            cout << "Codigo de departamento: " << departamentos[i].codigoDepartamento << endl;
+            cout << "Cantidad de defunciones: " << departamentos[i].defunciones << endl;
+            cout << endl;
+        }
+    }
+}
+
+int main() {
+    const int NUM_DEPARTAMENTOS = 5;
+    DatosCovid datosPorDepartamento[NUM_DEPARTAMENTOS];
+
+    // Capturar datos de COVID-19 por departamento
+    for (int i = 0; i < NUM_DEPARTAMENTOS; i++) {
+        cout << "Departamento #" << (i + 1) << endl;
+        cout << "Codigo de departamento: ";
+        cin >> datosPorDepartamento[i].codigoDepartamento;
+        cout << "Cantidad de casos positivos: ";
+        cin >> datosPorDepartamento[i].casosPositivos;
+        cout << "Cantidad de hospitalizados: ";
+        cin >> datosPorDepartamento[i].hospitalizados;
+        cout << "Disponibilidad de camas UCI: ";
+        cin >> datosPorDepartamento[i].camasUCI;
+        cout << "Cantidad de defunciones: ";
+        cin >> datosPorDepartamento[i].defunciones;
+        cout << endl;
+    }
+
+    // Mostrar los datos de COVID-19 por departamento
+    cout << "Datos de COVID-19 por departamento:" << endl;
+    for (int i = 0; i < NUM_DEPARTAMENTOS; i++) {
+        cout << "Departamento #" << (i + 1) << endl;
+        cout << "Codigo de departamento: " << datosPorDepartamento[i].codigoDepartamento << endl;
+        cout << "Cantidad de casos positivos: " << datosPorDepartamento[i].casosPositivos << endl;
+        cout << "Cantidad de hospitalizados: " << datosPorDepartamento[i].hospitalizados << endl;
+        cout << "Disponibilidad de camas UCI: " << datosPorDepartamento[i].camasUCI << endl;
+        cout << "Cantidad de defunciones: " << datosPorDepartamento[i].defunciones << endl;
+        cout << endl;
+    }
+
+    // Mostrar los departamentos con mayor cantidad de defunciones
+    mostrarDepartamentosConMayorDefunciones(datosPorDepartamento, NUM_DEPARTAMENTOS);
+
+    return 0;
+}
